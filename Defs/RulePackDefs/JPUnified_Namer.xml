@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Defs>
+
+  <!--
+    ここが「確率」を触る場所。
+
+    p= の比率がそのまま出現率。
+    例：
+      5000 : 1 は「だいたい 5000回に1回」
+      5000 : 0.25 は「だいたい 20000回に1回」
+
+    ※ p= は“重み”なので、全体を倍にしても出現傾向は同じ。
+       ここをいじるだけで、名前の出方（レア枠の頻度／ニック頻度）が変わる。
+  -->
+
+  <!-- =====================
+       男性
+       ===================== -->
+  <RulePackDef>
+    <defName>NamerJPUnifiedMale</defName>
+    <rulePack>
+      <rulesStrings>        <!-- 生成パターン：ここで「日本要素の出方」を調整（デフォルト：World 95 / Mix 4 / JP 1） -->
+        <!-- 例）混ぜたくない：Mix=0　日本フルを増やす：JPを上げる -->
+        <li>name(p=95)->[JPNameMale_WW]</li>
+        <li>name(p=4)->[JPNameMale_Mix]</li>
+        <li>name(p=1)->[JPNameMale_JJ]</li>
+
+        <!-- World + World（完全に非日本） -->
+        <li>JPNameMale_WW(p=5000)->[JPFirstMale] [JPLastMale]</li>
+        <li>JPNameMale_WW(p=1)->[JPFirstMale] "[JPNickMale]" [JPLastMale]</li>
+        <li>JPNameMale_WW(p=0.25)->[JPFirstMale] "[JPNickUnisex]" [JPLastMale]</li>
+
+        <!-- JP + JP（完全に日本） -->
+        <li>JPNameMale_JJ(p=5000)->[JPFirstMale_JP] [JPLast_JP]</li>
+        <li>JPNameMale_JJ(p=1)->[JPFirstMale_JP] "[JPNickMale]" [JPLast_JP]</li>
+        <li>JPNameMale_JJ(p=0.25)->[JPFirstMale_JP] "[JPNickUnisex]" [JPLast_JP]</li>
+
+        <!-- Mix（片方だけ日本：ブライアン・山田 / みほ・シューマッハ） -->
+        <li>JPNameMale_Mix(p=1)->[JPNameMale_WJ]</li>
+        <li>JPNameMale_Mix(p=1)->[JPNameMale_JW]</li>
+
+        <!-- World First + JP Last -->
+        <li>JPNameMale_WJ(p=5000)->[JPFirstMale] [JPLast_JP]</li>
+        <li>JPNameMale_WJ(p=1)->[JPFirstMale] "[JPNickMale]" [JPLast_JP]</li>
+        <li>JPNameMale_WJ(p=0.25)->[JPFirstMale] "[JPNickUnisex]" [JPLast_JP]</li>
+
+        <!-- JP First + World Last -->
+        <li>JPNameMale_JW(p=5000)->[JPFirstMale_JP] [JPLastMale]</li>
+        <li>JPNameMale_JW(p=1)->[JPFirstMale_JP] "[JPNickMale]" [JPLastMale]</li>
+        <li>JPNameMale_JW(p=0.25)->[JPFirstMale_JP] "[JPNickUnisex]" [JPLastMale]</li>
+
+
+        <!-- First：コア vs レア（男女混同はしない） -->
+        <li>JPFirstMale(p=5000)->[JPFirstMale_Core]</li>
+        <li>JPFirstMale(p=1)->[JPFirstMale_Rare]</li>
+
+        <li>JPFirstMale_Rare(p=1)->[JPFirstMale_Double]</li>
+        <li>JPFirstMale_Rare(p=1)->[JPFirstMale_EMale]</li>
+        <li>JPFirstMale_Rare(p=1)->[JPFirstMale_Irish]</li>
+        <li>JPFirstMale_Rare(p=1)->[JPFirstMale_SA]</li>
+        <li>JPFirstMale_Rare(p=1)->[JPFirstMaleH]</li>
+        <li>JPFirstMale_Rare(p=1)->[JPFirstMaleM]</li>
+
+        <!-- Last：コア vs レア（レア枠は “男女共通系” を少し混ぜる） -->
+        <li>JPLastMale(p=5000)->[JPLastMale_Core]</li>
+        <li>JPLastMale(p=1)->[JPLastMale_Rare]</li>
+
+        <li>JPLastMale_Rare(p=1)->[JPLastUnisex]</li>
+        <li>JPLastMale_Rare(p=1)->[JPLast_SA]</li>
+        <li>JPLastMale_Rare(p=1)->[JPLastH]</li>
+        <li>JPLastMale_Rare(p=1)->[JPLastM]</li>
+
+        <!-- Nick：Nick_Unisex に First.txt を“低確率で”混ぜる（XMLで制御） -->
+        <li>JPNickUnisex(p=5000)->[JPNickUnisex_Core]</li>
+        <li>JPNickUnisex(p=1)->[JPNickUnisex_FromFirst]</li>
+      </rulesStrings>
+
+      <rulesFiles>
+        <!-- Male First -->
+        <li>JPFirstMale_JP->Names/JPUnified/First_Male_JP</li>
+        <li>JPFirstMale_Core->Names/JPUnified/First_Male</li>
+        <li>JPFirstMale_Double->Names/JPUnified/First_Male_Double</li>
+        <li>JPFirstMale_EMale->Names/JPUnified/First_EMale</li>
+        <li>JPFirstMale_Irish->Names/JPUnified/First_Male_Irish</li>
+        <li>JPFirstMale_SA->Names/JPUnified/First_Male_SA</li>
+        <li>JPFirstMaleH->Names/JPUnified/First_MaleH</li>
+        <li>JPFirstMaleM->Names/JPUnified/First_MaleM</li>
+
+        <!-- Male Last -->
+        <li>JPLast_JP->Names/JPUnified/Last_JP</li>
+        <li>JPLastMale_Core->Names/JPUnified/Last_Male</li>
+        <li>JPLastUnisex->Names/JPUnified/Last</li>
+        <li>JPLast_SA->Names/JPUnified/Last_SA</li>
+        <li>JPLastH->Names/JPUnified/LastH</li>
+        <li>JPLastM->Names/JPUnified/LastM</li>
+
+        <!-- Nick -->
+        <li>JPNickMale->Names/JPUnified/Nick_Male</li>
+        <li>JPNickUnisex_Core->Names/JPUnified/Nick_Unisex</li>
+        <li>JPNickUnisex_FromFirst->Names/JPUnified/First</li>
+      </rulesFiles>
+    </rulePack>
+  </RulePackDef>
+
+  <!-- =====================
+       女性
+       ===================== -->
+  <RulePackDef>
+    <defName>NamerJPUnifiedFemale</defName>
+    <rulePack>
+      <rulesStrings>        <!-- 生成パターン：ここで「日本要素の出方」を調整（デフォルト：World 95 / Mix 4 / JP 1） -->
+        <!-- 例）混ぜたくない：Mix=0　日本フルを増やす：JPを上げる -->
+        <li>name(p=95)->[JPNameFemale_WW]</li>
+        <li>name(p=4)->[JPNameFemale_Mix]</li>
+        <li>name(p=1)->[JPNameFemale_JJ]</li>
+
+        <!-- World + World（完全に非日本） -->
+        <li>JPNameFemale_WW(p=5000)->[JPFirstFemale] [JPLastFemale]</li>
+        <li>JPNameFemale_WW(p=1)->[JPFirstFemale] "[JPNickFemale]" [JPLastFemale]</li>
+        <li>JPNameFemale_WW(p=0.25)->[JPFirstFemale] "[JPNickUnisex]" [JPLastFemale]</li>
+
+        <!-- JP + JP（完全に日本） -->
+        <li>JPNameFemale_JJ(p=5000)->[JPFirstFemale_JP] [JPLast_JP]</li>
+        <li>JPNameFemale_JJ(p=1)->[JPFirstFemale_JP] "[JPNickFemale]" [JPLast_JP]</li>
+        <li>JPNameFemale_JJ(p=0.25)->[JPFirstFemale_JP] "[JPNickUnisex]" [JPLast_JP]</li>
+
+        <!-- Mix（片方だけ日本） -->
+        <li>JPNameFemale_Mix(p=1)->[JPNameFemale_WJ]</li>
+        <li>JPNameFemale_Mix(p=1)->[JPNameFemale_JW]</li>
+
+        <!-- World First + JP Last -->
+        <li>JPNameFemale_WJ(p=5000)->[JPFirstFemale] [JPLast_JP]</li>
+        <li>JPNameFemale_WJ(p=1)->[JPFirstFemale] "[JPNickFemale]" [JPLast_JP]</li>
+        <li>JPNameFemale_WJ(p=0.25)->[JPFirstFemale] "[JPNickUnisex]" [JPLast_JP]</li>
+
+        <!-- JP First + World Last -->
+        <li>JPNameFemale_JW(p=5000)->[JPFirstFemale_JP] [JPLastFemale]</li>
+        <li>JPNameFemale_JW(p=1)->[JPFirstFemale_JP] "[JPNickFemale]" [JPLastFemale]</li>
+        <li>JPNameFemale_JW(p=0.25)->[JPFirstFemale_JP] "[JPNickUnisex]" [JPLastFemale]</li>
+
+
+        <!-- First：コア vs レア（男女混同はしない） -->
+        <li>JPFirstFemale(p=5000)->[JPFirstFemale_Core]</li>
+        <li>JPFirstFemale(p=1)->[JPFirstFemale_Rare]</li>
+
+        <li>JPFirstFemale_Rare(p=1)->[JPFirstFemale_EFemale]</li>
+        <li>JPFirstFemale_Rare(p=1)->[JPFirstFemale_Irish]</li>
+        <li>JPFirstFemale_Rare(p=1)->[JPFirstFemaleH]</li>
+        <li>JPFirstFemale_Rare(p=1)->[JPFirstFemaleM]</li>
+
+        <!-- Last：コア vs レア（レア枠は “男女共通系” を少し混ぜる） -->
+        <li>JPLastFemale(p=5000)->[JPLastFemale_Core]</li>
+        <li>JPLastFemale(p=1)->[JPLastFemale_Rare]</li>
+
+        <li>JPLastFemale_Rare(p=1)->[JPLastUnisex]</li>
+        <li>JPLastFemale_Rare(p=1)->[JPLast_SA]</li>
+        <li>JPLastFemale_Rare(p=1)->[JPLastH]</li>
+        <li>JPLastFemale_Rare(p=1)->[JPLastM]</li>
+
+        <!-- Nick：Nick_Unisex に First.txt を“低確率で”混ぜる（XMLで制御） -->
+        <li>JPNickUnisex(p=5000)->[JPNickUnisex_Core]</li>
+        <li>JPNickUnisex(p=1)->[JPNickUnisex_FromFirst]</li>
+      </rulesStrings>
+
+      <rulesFiles>
+        <!-- Female First -->
+        <li>JPFirstFemale_JP->Names/JPUnified/First_Female_JP</li>
+        <li>JPFirstFemale_Core->Names/JPUnified/First_Female</li>
+        <li>JPFirstFemale_EFemale->Names/JPUnified/First_EFemale</li>
+        <li>JPFirstFemale_Irish->Names/JPUnified/First_Female_Irish</li>
+        <li>JPFirstFemaleH->Names/JPUnified/First_FemaleH</li>
+        <li>JPFirstFemaleM->Names/JPUnified/First_FemaleM</li>
+
+        <!-- Female Last -->
+        <li>JPLast_JP->Names/JPUnified/Last_JP</li>
+        <li>JPLastFemale_Core->Names/JPUnified/Last_Female</li>
+        <li>JPLastUnisex->Names/JPUnified/Last</li>
+        <li>JPLast_SA->Names/JPUnified/Last_SA</li>
+        <li>JPLastH->Names/JPUnified/LastH</li>
+        <li>JPLastM->Names/JPUnified/LastM</li>
+
+        <!-- Nick -->
+        <li>JPNickFemale->Names/JPUnified/Nick_Female</li>
+        <li>JPNickUnisex_Core->Names/JPUnified/Nick_Unisex</li>
+        <li>JPNickUnisex_FromFirst->Names/JPUnified/First</li>
+      </rulesFiles>
+    </rulePack>
+  </RulePackDef>
+
+</Defs>

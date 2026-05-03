@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Patch>
+  <!--
+    RimWorld 1.6+ naming can come from several places depending on DLC/mods:
+      - CultureDef: pawnNameMaker / pawnNameMakerFemale
+      - PawnKindDef (Human): nameMaker / nameMakerFemale (may be absent in some setups)
+      - XenotypeDef (Biotech etc.): nameMaker / nameMakerFemale
+
+    Goal:
+      - If the field exists -> replace it (but ONLY when it exists, to avoid startup errors)
+      - If the field doesn't exist -> add it
+
+    This version avoids "PatchOperationReplace(...) failed" by guarding replaces with PatchOperationConditional.
+  -->
+
+  <!-- ===== CultureDefs ===== -->
+
+  <Operation Class="Verse.PatchOperationConditional">
+    <xpath>/Defs/CultureDef/pawnNameMaker</xpath>
+    <match Class="Verse.PatchOperationReplace">
+      <xpath>/Defs/CultureDef/pawnNameMaker</xpath>
+      <value>
+        <pawnNameMaker>NamerJPUnifiedMale</pawnNameMaker>
+      </value>
+    </match>
+  </Operation>
+
+  <Operation Class="Verse.PatchOperationAdd">
+    <xpath>/Defs/CultureDef[not(pawnNameMaker)]</xpath>
+    <value>
+      <pawnNameMaker>NamerJPUnifiedMale</pawnNameMaker>
+    </value>
+  </Operation>
+
+  <Operation Class="Verse.PatchOperationConditional">
+    <xpath>/Defs/CultureDef/pawnNameMakerFemale</xpath>
+    <match Class="Verse.PatchOperationReplace">
+      <xpath>/Defs/CultureDef/pawnNameMakerFemale</xpath>
+      <value>
+        <pawnNameMakerFemale>NamerJPUnifiedFemale</pawnNameMakerFemale>
+      </value>
+    </match>
+  </Operation>
+
+  <Operation Class="Verse.PatchOperationAdd">
+    <xpath>/Defs/CultureDef[not(pawnNameMakerFemale)]</xpath>
+    <value>
+      <pawnNameMakerFemale>NamerJPUnifiedFemale</pawnNameMakerFemale>
+    </value>
+  </Operation>
+
+  <!-- ===== Human PawnKinds ===== -->
+
+  <Operation Class="Verse.PatchOperationConditional">
+    <xpath>/Defs/PawnKindDef[race="Human"]/nameMaker</xpath>
+    <match Class="Verse.PatchOperationReplace">
+      <xpath>/Defs/PawnKindDef[race="Human"]/nameMaker</xpath>
+      <value>
+        <nameMaker>NamerJPUnifiedMale</nameMaker>
+      </value>
+    </match>
+  </Operation>
+
+  <Operation Class="Verse.PatchOperationAdd">
+    <xpath>/Defs/PawnKindDef[race="Human"][not(nameMaker)]</xpath>
+    <value>
+      <nameMaker>NamerJPUnifiedMale</nameMaker>
+    </value>
+  </Operation>
+
+  <Operation Class="Verse.PatchOperationConditional">
+    <xpath>/Defs/PawnKindDef[race="Human"]/nameMakerFemale</xpath>
+    <match Class="Verse.PatchOperationReplace">
+      <xpath>/Defs/PawnKindDef[race="Human"]/nameMakerFemale</xpath>
+      <value>
+        <nameMakerFemale>NamerJPUnifiedFemale</nameMakerFemale>
+      </value>
+    </match>
+  </Operation>
+
+  <Operation Class="Verse.PatchOperationAdd">
+    <xpath>/Defs/PawnKindDef[race="Human"][not(nameMakerFemale)]</xpath>
+    <value>
+      <nameMakerFemale>NamerJPUnifiedFemale</nameMakerFemale>
+    </value>
+  </Operation>
+
+  <!-- ===== Xenotypes (Biotech etc.) ===== -->
+
+  <Operation Class="Verse.PatchOperationConditional">
+    <xpath>/Defs/XenotypeDef/nameMaker</xpath>
+    <match Class="Verse.PatchOperationReplace">
+      <xpath>/Defs/XenotypeDef/nameMaker</xpath>
+      <value>
+        <nameMaker>NamerJPUnifiedMale</nameMaker>
+      </value>
+    </match>
+  </Operation>
+
+  <Operation Class="Verse.PatchOperationAdd">
+    <xpath>/Defs/XenotypeDef[not(nameMaker)]</xpath>
+    <value>
+      <nameMaker>NamerJPUnifiedMale</nameMaker>
+    </value>
+  </Operation>
+
+  <Operation Class="Verse.PatchOperationConditional">
+    <xpath>/Defs/XenotypeDef/nameMakerFemale</xpath>
+    <match Class="Verse.PatchOperationReplace">
+      <xpath>/Defs/XenotypeDef/nameMakerFemale</xpath>
+      <value>
+        <nameMakerFemale>NamerJPUnifiedFemale</nameMakerFemale>
+      </value>
+    </match>
+  </Operation>
+
+  <Operation Class="Verse.PatchOperationAdd">
+    <xpath>/Defs/XenotypeDef[not(nameMakerFemale)]</xpath>
+    <value>
+      <nameMakerFemale>NamerJPUnifiedFemale</nameMakerFemale>
+    </value>
+  </Operation>
+
+</Patch>

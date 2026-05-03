@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>JP Unified Names</name>
+  <author>D.D</author>
+  <packageId>dd.jp.unifiednames.standalone</packageId>
+  <supportedVersions>
+    <li>1.4</li>
+    <li>1.5</li>
+    <li>1.6</li>
+    <li>1.7</li>
+    <li>1.8</li>
+    <li>1.9</li>
+    <li>2.0</li>
+  </supportedVersions>
+  <description>
+日本語UI向け：人名を日本語名に差し替えるスタンドアロン名前MOD。
+
+- 名前素材(.txt)は Languages/Japanese/Strings/Names/JPUnified に置く
+- 追加言語（English/French等）を入れたい人は、Languages/English/Strings/Names/JPUnified をコピーして
+  Languages/＜言語名＞/Strings/Names/JPUnified に置けば拡張できます。
+- 出現率の調整は Defs/RulePackDefs/JPUnified_Namer.xml の p= を変更
+
+※このMODは CultureDef / PawnKindDef の name maker を差し替えるため、新規生成ポーンの名前は原則このMODの素材のみになります。
+  </description>
+</ModMetaData>

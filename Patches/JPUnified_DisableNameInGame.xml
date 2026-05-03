@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Patch>
+  <!--
+    Name in Game（固定ポーン名 / バッカー名）を“出さない”方向に倒すパッチ。
+
+    狙い：
+      - 名前生成で「固定バイオ(=Name in Game)」が選ばれると、英字のフルネームが出やすい。
+      - 固定バイオのプール自体を空にして、常に通常の NameMaker（このMODのJPUnified）に流す。
+
+    方式：
+      - Core 側の PawnBioAndNameDef 内のリスト（bios / pawnBios 等）を空にする。
+      - Xpath が存在しない環境でも “失敗ログ” を出さないよう Conditional で包む。
+
+    ※ このパッチは「Name in Game を完全停止」相当の挙動を狙いますが、
+       もし将来内部構造が変わっても“エラーは出さず無害にスルー”する設計です。
+  -->
+
+  <!-- 1) もっとも一般的な構造：/Defs/PawnBioAndNameDef/bios -->
+  <Operation Class="Verse.PatchOperationConditional">
+    <xpath>/Defs/PawnBioAndNameDef/bios</xpath>
+    <match Class="Verse.PatchOperationReplace">
+      <xpath>/Defs/PawnBioAndNameDef/bios</xpath>
+      <value>
+        <bios />
+      </value>
+    </match>
+  </Operation>
+
+  <!-- 2) 別名の可能性：/Defs/PawnBioAndNameDef/pawnBios -->
+  <Operation Class="Verse.PatchOperationConditional">
+    <xpath>/Defs/PawnBioAndNameDef/pawnBios</xpath>
+    <match Class="Verse.PatchOperationReplace">
+      <xpath>/Defs/PawnBioAndNameDef/pawnBios</xpath>
+      <value>
+        <pawnBios />
+      </value>
+    </match>
+  </Operation>
+
+  <!-- 3) さらに別パターンに備えて：/Defs/PawnBioAndNameDef/solidBios -->
+  <Operation Class="Verse.PatchOperationConditional">
+    <xpath>/Defs/PawnBioAndNameDef/solidBios</xpath>
+    <match Class="Verse.PatchOperationReplace">
+      <xpath>/Defs/PawnBioAndNameDef/solidBios</xpath>
+      <value>
+        <solidBios />
+      </value>
+    </match>
+  </Operation>
+
+</Patch>
